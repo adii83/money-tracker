@@ -26,7 +26,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Money Tracker Premium',
+      title: 'Money Tracker',
       theme: AppTheme.darkTheme,
       home: const AuthGate(),
       debugShowCheckedModeBanner: false,
