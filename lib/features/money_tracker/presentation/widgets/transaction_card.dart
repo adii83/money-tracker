@@ -5,8 +5,9 @@ import 'package:my_money_tracker/features/money_tracker/domain/entities/transact
 
 class TransactionCard extends StatelessWidget {
   final TransactionEntity transaction;
+  final VoidCallback? onTap;
 
-  const TransactionCard({super.key, required this.transaction});
+  const TransactionCard({super.key, required this.transaction, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -15,8 +16,9 @@ class TransactionCard extends StatelessWidget {
     final icon = isIncome ? Icons.arrow_downward : Icons.arrow_upward;
     final formattedDate = DateFormat('MMM d, y').format(transaction.date);
     final formattedAmount = NumberFormat.currency(
-      symbol: '\$',
-      decimalDigits: 2,
+      locale: 'id_ID',
+      symbol: 'Rp ',
+      decimalDigits: 0,
     ).format(transaction.amount);
 
     return Container(
@@ -33,6 +35,7 @@ class TransactionCard extends StatelessWidget {
         ],
       ),
       child: ListTile(
+        onTap: onTap,
         contentPadding: const EdgeInsets.all(16),
         leading: Container(
           padding: const EdgeInsets.all(12),

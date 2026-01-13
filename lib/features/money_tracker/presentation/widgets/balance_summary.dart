@@ -47,8 +47,9 @@ class BalanceSummary extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             NumberFormat.currency(
-              symbol: '\$',
-              decimalDigits: 2,
+              locale: 'id_ID',
+              symbol: 'Rp ',
+              decimalDigits: 0,
             ).format(totalBalance),
             style: Theme.of(
               context,
@@ -102,9 +103,11 @@ class BalanceSummary extends StatelessWidget {
           children: [
             Text(label, style: Theme.of(context).textTheme.bodyMedium),
             Text(
-              NumberFormat.compactSimpleCurrency(
-                locale: 'en_US',
-              ).format(amount), // Compact format e.g. $1k
+              NumberFormat.currency(
+                locale: 'id_ID',
+                symbol: 'Rp ',
+                decimalDigits: 0,
+              ).format(amount),
               style: Theme.of(
                 context,
               ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
